@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RUPPAY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+background:gray;      font-family: Arial, sans-serif; padding: 20px; }
+    .card { max-width: 520px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+    .hidden { display: none; }
+    .field { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; }
+    input { padding: 8px; width: 100%; box-sizing: border-box; }
+    .row { display: flex; gap: 12px; }
+    .btn { padding: 12px 16px; border: none; border-radius: 6px; cursor: pointer; }
+    .btn.primary { background: #2563eb; color: white; }
+    .btn.secondary { background: #e5e7eb; }
+    .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+    .summary { margin-top: 8px; font-size: 0.9em; color: #555; }
+    #dashboard { border-top: 1px solid #eee; margin-top: 20px; padding-top: 20px; }
+    .note { font-size: 0.9em; color: red; }
+  </style>
+</head>
+<body>
+
+<div class="card" id="step1">
+  <h2>Register</h2>
+  <div class="field">
+    <label for="name">Full Name</label>
+    <input id="name" type="text" placeholder="Jane Doe" />
+  </div>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="jane@example.com" />
+  </div>
+  <div class="field row">
+    <div style="flex:1;">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Create a password" />
+    </div>
+    <div style="flex:1;">
+      <label for="confirm">Confirm</label>
+      <input id="confirm" type="password" placeholder="Confirm password" />
+    </div>
+  </div>
+  <button class="btn primary" id="toStep2">Continue to Payment</button>
+  <div class="summary" id="step1Error" style="color:red; display:none;">Please fill all fields and ensure passwords match.</div>
+</div>
+
+<div class="card hidden" id="step2" aria-hidden="true">
+  <h2>Bank Transfer Payment</h2>
+  <p class="note">
+    Please transfer the exact amount to the following bank transfer details to complete your payment.
+  </p>
+  <ul>
+    <li><strong>Amount</strong>: NGN3000</li>
+    <li><strong>Method</strong>: Bank Transfer via Opay</li>
+    <li><strong>Bank/Account</strong>: 9013046115</li> <!-- as provided -->
+    <li><strong>Beneficiary</strong>: Dauda joseph</li> <!-- as provided -->
+  </ul>
+  <p class="note">
+    After completing the transfer, click "I have completed the transfer" to verify and proceed.
+  </p>
+  <div class="row" style="margin-top:8px;">
+    <button class="btn secondary" id="backToStep1">Back</button>
+    <button class="btn primary" id="confirmTransfer">I have completed the transfer</button>
+  </div>
+  <div class="summary" id="step2Status" style="margin-top:8px;"></div>
+</div>
+
+<div class="card hidden" id="step3" aria-hidden="true">
+  <h2>Ready to Register</h2>
+  <p>Payment verified. Click the button below to access your dashboard and complete registration.</p>
+  <button class="btn primary" id="registerBtn">Register</button>
+</div>
+
+<div id="dashboard" class="hidden" aria-label="Dashboard">
+  <h2>Dashboard</h2>
+  <p>Welcome, <span id="dashName"></span>! Your registration is complete. your have recieve 50k...
+    
+  </p>
+  <h1>Balance:NGN50000</h1>
+  <label>Enter your bank details to withdraw your first cashout</label>
+  <label>Enter Your Account Number</label>
+  <input type="text" placeholder="Enter Number">
+  <br><br>
+  <input type="text" placeholder="Enter holder Name">
+  <br><br>
+  <select>
+    <option>Moniepoint</option>
+    <option>Opay</option>
+    <option>UBA</option>
+    <option>Kuda bank</option>
+    <option>Palmpay</option>
+  </select>
+  <br><br>
+  <input type="text" placeholder="Enter Amount">
+  <br><br>
+  <style>
+    .loader {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #3498db;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden { display: none; }
+    .message {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid #d1e7dd;
+      background-color: #e6f4ea;
+      color: #0f5132;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <button id="actionBtn" type="button" aria-live="polite">
+    Withdraw
+    <span id="spinner" class="loader hidden" aria-label="Loading"></span>
+  </button>
+
+  <div id="message" class="message hidden" role="status" aria-live="polite">
+    withdraw  process is complete you will be alerted soon!
+  </div>
+
+  <script>
+    const btn = document.getElementById('actionBtn');
+    const spinner = document.getElementById('spinner');
+    const messageEl = document.getElementById('message');
+
+    btn.addEventListener('click', () => {
+      // Disable button to prevent multiple clicks
+      btn.disabled = true;
+
+      // Show loader
+      spinner.classList.remove('hidden');
+
+      // Simulate a loading process (e.g., fetch, computation)
+      // Adjust the duration as needed
+      const loadingMs = 2000; // 2 seconds
+      setTimeout(() => {
+        // Hide loader
+        spinner.classList.add('hidden');
+
+        // Show message
+        messageEl.classList.remove('hidden');
+        messageEl.textContent = 'withdraw  process is complete you will be alerted soon!';
+
+        // Optionally re-enable the button or reset after a delay
+        // btn.disabled = false;
+        // btn.textContent = 'Start Loading';
+      }, loadingMs);
+    });
+  </script>
+
+</div>
+  
+<script>
+  // Simple front-end state
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const step3 = document.getElementById('step3');
+  const dashboard = document.getElementById('dashboard');
+
+  const toStep2Btn = document.getElementById('toStep2');
+  const backToStep1Btn = document.getElementById('backToStep1');
+  const confirmTransferBtn = document.getElementById('confirmTransfer');
+  const registerBtn = document.getElementById('registerBtn');
+  const step1Error = document.getElementById('step1Error');
+  const step2Status = document.getElementById('step2Status');
+  const dashName = document.getElementById('dashName');
+
+  let user = null;
+  let paymentVerified = false;
+
+  function show(el) { el.classList.remove('hidden'); el.setAttribute('aria-hidden','false'); }
+  function hide(el) { el.classList.add('hidden'); el.setAttribute('aria-hidden','true'); }
+
+  toStep2Btn.addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm').value;
+
+    if (!name || !email || !password || !confirm || password !== confirm) {
+      step1Error.style.display = 'block';
+      return;
+    }
+    step1Error.style.display = 'none';
+    user = { name, email, password };
+    hide(step1);
+    show(step2);
+    step2Status.textContent = '';
+  });
+
+  backToStep1Btn.addEventListener('click', () => {
+    paymentVerified = false;
+    hide(step2);
+    show(step1);
+  });
+
+  confirmTransferBtn.addEventListener('click', () => {
+    // In production: trigger backend verification of bank transfer
+    // This is a simplified, client-side confirmation for demonstration.
+    if (!user) {
+      step2Status.style.color = 'red';
+      step2Status.textContent = 'Please complete registration first.';
+      return;
+    }
+    step2Status.style.color = 'black';
+    step2Status.textContent = 'Verifying bank transfer...';
+    // Simulate async verification
+    setTimeout(() => {
+      paymentVerified = true;
+      step2Status.style.color = 'green';
+      step2Status.textContent = 'Transfer verified. You can now proceed to register.';
+      hide(step2);
+      show(step3);
+    }, 1200);
+  });
+
+  registerBtn.addEventListener('click', () => {
+    if (!user || !paymentVerified) {
+      alert('Please complete registration and verify payment first.');
+      return;
+    }
+    hide(step3);
+    dashName.textContent = user.name;
+    show(dashboard);
+  });
+
+  // Start with step 1 visible
+  show(step1);
+</script>
+
+</body>
+</html>
